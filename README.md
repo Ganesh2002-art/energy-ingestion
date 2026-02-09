@@ -1,23 +1,21 @@
 # Energy Ingestion & Analytics Service
 
 ## Overview
-
-This project implements a high-scale backend ingestion and analytics service for energy telemetry data.  
+This project implements a high-scale backend ingestion and analytics service for energy telemetry data.
 It is designed to handle frequent telemetry events from smart meters and electric vehicles, correlate them, and provide fast analytical insights into energy efficiency.
 
-The system is optimized for:
-- High write throughput (millions of records per day)
-- Fast access to current device status
-- Efficient time-based analytics without full table scans
+### Key Goals
+- Handle high-frequency telemetry ingestion
+- Provide fast access to current device status
+- Enable efficient time-based analytics without full table scans
 
 ---
 
 ## Tech Stack
-
-- **Node.js**
-- **Express.js**
-- **MySQL**
-- **Joi** (request validation)
+- Node.js
+- Express.js
+- MySQL
+- Joi (request validation)
 
 Docker support is optional and provided for deployment convenience.  
 The application can also run using a locally installed MySQL instance.
@@ -27,8 +25,6 @@ The application can also run using a locally installed MySQL instance.
 ## System Design
 
 ### Data Streams
-
-The system ingests two types of telemetry:
 
 #### 1. Smart Meter (Grid Side)
 - Measures AC power consumed from the grid
@@ -56,7 +52,7 @@ Example payload:
   "batteryTemp": 34.5,
   "timestamp": "2026-02-09T10:05:00Z"
 }
-Data Strategy (Hot & Cold Storage)
+Data Strategy: Hot & Cold Storage
 To support both high-frequency ingestion and fast analytics, the database is split into two layers:
 
 Cold Store (Historical Data)
@@ -134,11 +130,21 @@ Indexed queries on (device_id, recorded_at)
 
 Time-bounded analytics (last 24 hours)
 
-No full table scans on ingestion or analytics
+No full table scans during ingestion or analytics
 
 Connection pooling for database access
 
-The design comfortably scales to 14.4 million records per day (10,000 devices reporting every minute).
+The design comfortably scales to 14.4 million records per day
+(10,000 devices reporting every minute).
+
+Why This Design?
+Separating hot and cold data avoids scanning large tables for real-time queries
+
+Append-only history ensures auditability and accurate analytics
+
+UPSERT-based live tables enable constant-time access to current device state
+
+Time-bounded queries ensure predictable performance at scale
 
 Local Setup (Without Docker)
 1. Install Dependencies
@@ -154,7 +160,7 @@ DB_NAME=energy_db
 DB_PORT=3306
 3. Create Database
 CREATE DATABASE energy_db;
-Run the SQL schema from:
+Run the schema from:
 
 /sql/schema.sql
 4. Start the Server

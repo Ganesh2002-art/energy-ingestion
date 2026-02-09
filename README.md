@@ -24,6 +24,29 @@ The application can also run using a locally installed MySQL instance.
 
 ## System Design
 
+## Project Structure
+
+The project follows a layered architecture to keep responsibilities clearly separated and maintainable.
+
+energy-ingestion/
+├── src/
+│ ├── config/ # Database configuration
+│ ├── controllers/ # HTTP request/response handling
+│ ├── routes/ # API route definitions
+│ ├── services/ # Business logic
+│ ├── repositories/ # Database access layer
+│ ├── validators/ # Request validation schemas
+│ ├── utils/ # Shared utilities (logger, helpers)
+│ ├── app.js # Express app setup
+│ └── server.js # Application entry point
+│
+├── sql/
+│ └── schema.sql # Database schema
+│
+├── package.json
+├── README.md
+└── .gitignore
+
 ### Data Streams
 
 #### 1. Smart Meter (Grid Side)
